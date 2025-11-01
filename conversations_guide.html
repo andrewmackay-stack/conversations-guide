@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Conversation Guide</title>
+    <!-- Load Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        /* Custom transition for accordion content */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Set a large enough max-height */
+            transition: max-height 0.5s ease-in;
+        }
+        /* Rotate icon */
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 antialiased">
+
+    <div class="container mx-auto p-4 sm:p-8 max-w-4xl">
+        
+        <!-- Removed the header section -->
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            
+            <!-- Tab Buttons -->
+            <div class="flex border-b border-gray-200">
+                <button data-tab="before" class="tab-btn active-tab flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-blue-600 border-b-2 border-blue-600 focus:outline-none">
+                    Before the Conversation
+                </button>
+                <button data-tab="during" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 hover:text-blue-600 hover:bg-gray-50 focus:outline-none">
+                    During the Conversation
+                </button>
+                <button data-tab="after" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 hover:text-blue-600 hover:bg-gray-50 focus:outline-none">
+                    After the Conversation
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-6 sm:p-8">
+
+                <!-- "Before" Content -->
+                <div id="before" class="tab-content">
+                    <div class="space-y-4">
+                        
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Prepare Specific Examples</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Have I thoroughly prepared for this conversation and clearly identified my areas of concern? Have concrete examples of missed deadlines, projects affected, and the impact on the team or work. This makes the feedback clear and actionable.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Consider Their Perspective</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Think about potential reasons for the underperformance. Are there external factors, lack of training or resources, or misunderstandings of expectations? This will help you approach the conversation with empathy and find solutions together.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Determine Your Goal</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">What do you hope to achieve with this conversation? Is it to raise awareness, set new goals, identify training needs, or something else? Having a clear goal will keep the conversation focused.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Choose Setting & Timing</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3"><strong>Setting:</strong> If in the office, find a quiet place where you won't be interrupted and the team member feels comfortable speaking openly.</p>
+                                    <p class="text-gray-600 mb-3"><strong>Timing:</strong> Don't rush the conversation. Allow enough time for a two-way discussion, problem-solving, and setting next steps. Ensure the conversation is delivered at the right time for the employee and the business, separate from regular BAU 1:1s.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Plan for Processing Space</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">How do I anticipate my direct report will respond to this feedback, and how can I best prepare for their reaction? What can I do to give my direct report sufficient space to process my feedback during and after the conversation?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Consider Wellbeing</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">How have I supported the employee’s wellbeing leading up to the conversation? How will I continue to support their wellbeing during and after the conversation? Check out the wellbeing module for more detailed guidance and considerations.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Prepare Support Offers</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">What specific resources & support can I offer to demonstrate my commitment to helping them improve and succeed?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Plan for Documentation</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">How will I document this conversation to ensure mutual alignment on the agreed-upon next steps?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- "During" Content -->
+                <div id="during" class="tab-content hidden">
+                    <div class="space-y-4">
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Set the Scene</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Let the employee know you're having a performance conversation. This ensures you're both aligned on the purpose of the discussion and can focus entirely on observations, feedback, and next steps.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Start with Positives</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Begin by acknowledging the team member's strengths and contributions. This can help reduce defensiveness and create a more receptive atmosphere.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Use "I" Statements</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Frame your feedback using "I" statements (e.g., "I've noticed," "I'm concerned") rather than "you" statements (e.g., "you missed," "you're not meeting"). This sounds less accusatory and focuses on your observations.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Actively Listen</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Pay close attention to what the team member says. Ask clarifying questions and show that you understand their perspective, even if you don't agree with it.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Focus on Behaviour, Not Personality</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Address specific actions and behaviors that are affecting performance, rather than making judgments about the team member's personality or character.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Collaborate on Solutions</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Work together to identify solutions and create an action plan. This gives the team member ownership of the process and increases their commitment to improvement.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Maintain a Supportive, Direct Tone</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Your goal is to help the employee succeed, so be encouraging and empathetic throughout the conversation. However, it's also crucial to be direct and honest. The employee needs to clearly understand the reality of the situation and what is expected of them.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Set Clear Expectations & Next Steps</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Make sure the team member understands what is expected of them going forward and what the next steps are (e.g., timelines, deliverables, follow-up meetings and resources available).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- "After" Content -->
+                <div id="after" class="tab-content hidden">
+                    <div class="space-y-4">
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Document and Communicate in Writing</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Briefly document the key points discussed, the agreed-upon plan, and the follow-up schedule. This documentation should be communicated in writing via email or slack to the employee to ensure there is clarity and alignment on next steps.</p>
+                                    <p class="text-gray-600 mb-3">Sharing written documentation will also help you prepare for the next steps in the performance process if you need to move to formal performance management. Refer to the ‘Good Record Keeping: What, Where and How’ page for more information on good record keeping.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Follow Up As Scheduled</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Stick to the follow-up schedule you agreed upon. This shows the team member that you are committed to supporting their development and holding them accountable.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg overflow-hidden">
+                            <button class="accordion-header w-full flex justify-between items-center text-left p-5 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                                <span class="text-lg font-semibold text-gray-700">Provide Ongoing Support & Feedback</span>
+                                <svg class="accordion-icon w-6 h-6 text-gray-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="accordion-content bg-white">
+                                <div class="p-5 border-t border-gray-200">
+                                    <p class="text-gray-600 mb-3">Continue to provide regular feedback and support as the team member works to improve their performance. Celebrate successes and address any new challenges that arise.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- Tab Functionality ---
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+
+                    // Update button styles
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600');
+                        btn.classList.add('text-gray-500');
+                    });
+                    button.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
+                    button.classList.remove('text-gray-500');
+
+                    // Show/hide content
+                    tabContents.forEach(content => {
+                        if (content.id === tabId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- Accordion Functionality ---
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    
+                    // Toggle the 'active' class on the header for icon rotation
+                    header.classList.toggle('active');
+
+                    // Toggle the 'open' class on the content for max-height transition
+                    if (content.classList.contains('open')) {
+                        content.classList.remove('open');
+                    } else {
+                        content.classList.add('open');
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
