@@ -30,7 +30,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 antialiased">
+<body class="bg-white antialiased">
 
     <div class="container mx-auto p-4 sm:p-8 max-w-4xl">
         
@@ -39,14 +39,14 @@
         <div class="bg-white rounded-xl shadow-lg overflow-hidden">
             
             <!-- Tab Buttons -->
-            <div class="flex border-b border-gray-200">
-                <button data-tab="before" class="tab-btn active-tab flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-blue-600 border-b-2 border-blue-600 focus:outline-none">
+            <div class="flex">
+                <button data-tab="before" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-white focus:outline-none rounded-t-lg transition-all duration-300 border-b-0 bg-[#51d9ae]">
                     Before the Conversation
                 </button>
-                <button data-tab="during" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 hover:text-blue-600 hover:bg-gray-50 focus:outline-none">
+                <button data-tab="during" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 bg-gray-100 hover:bg-gray-200 focus:outline-none rounded-t-lg transition-all duration-300 border-b-2 border-gray-300">
                     During the Conversation
                 </button>
-                <button data-tab="after" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 hover:text-blue-600 hover:bg-gray-50 focus:outline-none">
+                <button data-tab="after" class="tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 bg-gray-100 hover:bg-gray-200 focus:outline-none rounded-t-lg transition-all duration-300 border-b-2 border-gray-300">
                     After the Conversation
                 </button>
             </div>
@@ -322,11 +322,21 @@
 
                     // Update button styles
                     tabButtons.forEach(btn => {
-                        btn.classList.remove('active-tab', 'text-blue-600', 'border-blue-600');
-                        btn.classList.add('text-gray-500');
+                        // Reset all buttons to inactive state
+                        btn.className = 'tab-btn flex-1 py-4 px-2 sm:px-6 text-center font-semibold text-sm sm:text-base text-gray-500 bg-gray-100 hover:bg-gray-200 focus:outline-none rounded-t-lg transition-all duration-300 border-b-2 border-gray-300';
                     });
-                    button.classList.add('active-tab', 'text-blue-600', 'border-blue-600');
-                    button.classList.remove('text-gray-500');
+                    
+                    // Set active style on the clicked button
+                    button.classList.remove('text-gray-500', 'bg-gray-100', 'hover:bg-gray-200', 'border-b-2', 'border-gray-300');
+                    button.classList.add('text-white', 'border-b-0'); // Common active styles
+
+                    if (tabId === 'before') {
+                        button.classList.add('bg-[#51d9ae]');
+                    } else if (tabId === 'during') {
+                        button.classList.add('bg-[#11b5ea]');
+                    } else if (tabId === 'after') {
+                        button.classList.add('bg-[#ff6469]');
+                    }
 
                     // Show/hide content
                     tabContents.forEach(content => {
@@ -363,4 +373,5 @@
 
 </body>
 </html>
+
 
